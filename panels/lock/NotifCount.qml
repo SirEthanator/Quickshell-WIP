@@ -36,7 +36,7 @@ Item {
       }
 
       Text {
-        text: `${Notifs.NotifServer.unreadCount} new notifications`;
+        text: `${Notifs.NotifServer.unreadCount} new notification${Notifs.NotifServer.unreadCount > 1 ? "s" : ""}`;
         color: Colors.c.fg;
         font {
           family: Consts.fontFamMain;

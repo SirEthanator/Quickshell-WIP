@@ -14,4 +14,5 @@ ConfigCategory {
   property bool flashOnTransient: true;
   property int flashPauseDuration: 800;
   property int flashThickness: 4;
+  property bool flashIcon: false;
 }

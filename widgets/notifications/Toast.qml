@@ -241,6 +241,8 @@ MouseArea {
               elide: Text.ElideRight;
               Layout.fillWidth: true;
 
+              visible: text.trim().length > 0;
+
               Anims.OutIn on maximumLineCount { originalValue: 1; fadeDuration: 100 }
             }
 

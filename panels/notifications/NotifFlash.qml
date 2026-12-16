@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 
 import qs.singletons
 import qs.panels.notifications
+import qs.components
 import qs.animations as Anims
 import QtQuick
 import QtQuick.Shapes
@@ -46,6 +47,7 @@ LazyLoader {
     readonly property int borderWidth: Conf.notifications.flashThickness;
     readonly property int cornerSize: borderWidth;
 
+    property real currentOpacity: 0.0;
     property color flashColor;
 
     Repeater {
@@ -60,7 +62,7 @@ LazyLoader {
         width: root.cornerSize;
         height: root.cornerSize;
 
-        opacity: rect.opacity;
+        opacity: root.currentOpacity;
 
         anchors {
           left: index % 3 === 0 ? rect.left : undefined;
@@ -98,30 +100,38 @@ LazyLoader {
 
       anchors.fill: parent;
 
-      opacity: 0;
+      opacity: root.currentOpacity;
       color: "transparent";
 
       border {
         color: root.flashColor;
         width: root.borderWidth;
       }
+    }
 
-      SequentialAnimation {
-        id: flashAnim;
+    Icon {
+      icon: "notification-symbolic";
+      color: root.flashColor;
+      size: Consts.iconSizeXLarge * 1.5;
+      opacity: Conf.notifications.flashIcon ? root.currentOpacity : 0;
+      anchors.centerIn: parent;
+    }
 
-        PropertyAction {
-          target: rect;
-          property: "opacity";
-          value: 1;
-        }
+    SequentialAnimation {
+      id: flashAnim;
 
-        PauseAnimation { duration: Conf.notifications.flashPauseDuration }
+      PropertyAction {
+        target: root;
+        property: "currentOpacity";
+        value: 1;
+      }
 
-        Anims.NumberAnim {
-          target: rect;
-          property: "opacity";
-          to: 0;
-        }
+      PauseAnimation { duration: Conf.notifications.flashPauseDuration }
+
+      Anims.NumberAnim {
+        target: root;
+        property: "currentOpacity";
+        to: 0;
       }
     }
   }

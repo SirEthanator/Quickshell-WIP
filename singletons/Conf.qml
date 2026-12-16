@@ -356,6 +356,11 @@ Singleton {
           "max": 100,
           "min": 1
         },
+        "flashIcon": {
+          "title": "Show icon",
+          "description": "Defines whether a large notification icon should be shown in the centre of the screen.",
+          "type": "bool"
+        },
       }
     },
 
